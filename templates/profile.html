@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Profile</h2>
+<form method="POST" enctype="multipart/form-data">
+{{ form.hidden_tag() }}
+<div>
+ {{ form.display_name.label }}<br>
+ {{ form.display_name(size=30) }}
+ {% for error in form.display_name.errors %}
+ <p style="color: red;">{{ error }}</p>
+ {% endfor %}
+</div>
+<div>
+ {{ form.picture.label }}<br>
+ {{ form.picture() }}
+ {% for error in form.picture.errors %}
+ <p style="color: red;">{{ error }}</p>
+ {% endfor %}
+</div>
+<div>{{ form.submit() }}</div>
+</form>
+{% endblock %}

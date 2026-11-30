@@ -1,24 +1,11 @@
 {% extends 'base.html' %}
-
 {% block content %}
-<h2>Create a New Account</h2>
-
+<h2>Register</h2>
 <form method="POST">
-    {{ form.hidden_tag() }}
-
-    <div>
-        {{ form.email.label }}<br>
-        {{ form.email(size=30) }}
-    </div>
-
-    <div>
-        {{ form.password.label }}<br>
-        {{ form.password(size=30) }}
-    </div>
-
-    <div>
-        {{ form.submit() }}
-    </div>
+{{ form.hidden_tag() }}
+<div>{{ form.email.label }}<br>{{ form.email(size=30) }}</div>
+<div>{{ form.password.label }}<br>{{ form.password(size=30) }}</div>
+<div>{{ form.role.label }}<br>{{ form.role() }}</div>
+<div>{{ form.submit() }}</div>
 </form>
-
 {% endblock %}
